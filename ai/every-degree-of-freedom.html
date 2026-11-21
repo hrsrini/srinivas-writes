@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Every Degree of Freedom — HR Srinivas</title>
+  <meta name="description" content="Output quality isn't a model problem. It's a process problem. The people getting reliable output from AI aren't using better models. They built better pipelines.">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --rule:         #E5E3DF;
+      --accent:       #16A34A;
+      --accent-light: #F0FDF4;
+      --accent-mid:   #DCFCE7;
+    }
+
+    body {
+      font-family: 'IBM Plex Serif', Georgia, serif;
+      font-size: 18px;
+      line-height: 1.75;
+    }
+
+    /* HERO */
+    .hero {
+      border-bottom: 1px solid var(--rule);
+      padding: 64px 24px 56px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .section-tag {
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+    }
+    .hero .deck {
+      font-size: 1.15rem;
+      color: #374151;
+      line-height: 1.6;
+      margin-bottom: 28px;
+      font-style: italic;
+    }
+    .byline {
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 13px;
+      color: var(--ink-light);
+    }
+
+    /* BODY */
+    .article-body {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    p { margin-bottom: 1.4rem; }
+
+    /* PULL QUOTE */
+    blockquote {
+      border-left: 3px solid var(--accent);
+      margin: 2.5rem 0;
+      padding: 4px 0 4px 28px;
+    }
+    blockquote p {
+      font-size: 1.25rem;
+      font-style: italic;
+      line-height: 1.55;
+      color: #1f2937;
+      margin-bottom: 0;
+    }
+
+    /* PIPELINE COMPARISON */
+    .pipeline-compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      border: 1px solid var(--rule);
+      margin: 2.5rem 0;
+      overflow: hidden;
+    }
+    .pipeline-col {
+      padding: 24px 20px;
+    }
+    .pipeline-col:first-child {
+      border-right: 1px solid var(--rule);
+    }
+    .pipeline-col-label {
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-light);
+      margin-bottom: 14px;
+    }
+    .pipeline-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .pipeline-step {
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: #374151;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pipeline-step .arrow {
+      color: var(--rule);
+      font-size: 12px;
+    }
+    .pipeline-col:last-child .pipeline-step {
+      color: var(--accent);
+    }
+
+    /* EDAO STEPS */
+    .step-list {
+      border: 1px solid var(--accent-mid);
+      margin: 2.5rem 0;
+      overflow: hidden;
+    }
+    .step-item {
+      display: grid;
+      grid-template-columns: 130px 1fr;
+      border-bottom: 1px solid var(--accent-mid);
+    }
+    .step-item:last-child { border-bottom: none; }
+    .step-name {
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-light);
+      padding: 18px 20px;
+      border-right: 1px solid var(--accent-mid);
+      display: flex;
+      align-items: flex-start;
+    }
+    .step-desc {
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 14px;
+      color: #374151;
+      padding: 18px 24px;
+      line-height: 1.6;
+    }
+
+    /* OBJECTION LIST */
+    .objection-list {
+      border: 1px solid var(--rule);
+      margin: 2.5rem 0;
+      overflow: hidden;
+    }
+    .objection-item {
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--rule);
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 14px;
+      color: #374151;
+      font-style: italic;
+      line-height: 1.6;
+    }
+    .objection-item:last-child { border-bottom: none; }
+
+    /* SECTION BREAK */
+    .section-break {
+      border: none;
+      border-top: 1px solid var(--rule);
+      margin: 3rem 0;
+    }
+
+    /* SERIES NAV */
+    .series-nav {
+      border-top: 1px solid var(--rule);
+      margin-top: 60px;
+      padding-top: 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+    .series-nav a {
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 14px;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .series-nav a:hover { text-decoration: underline; }
+
+    @media (max-width: 600px) {
+      .pipeline-compare { grid-template-columns: 1fr; }
+      .pipeline-col:first-child { border-right: none; border-bottom: 1px solid var(--rule); }
+      .step-item { grid-template-columns: 1fr; }
+      .step-name { border-right: none; border-bottom: 1px solid var(--accent-mid); }
+    }
+  </style>
+</head>
+<body>
+<script src="../assets/nav.js"></script>
+
+<nav class="article-breadcrumb">
+  <a href="../index.html">Home</a>
+  <span>→</span>
+  <a href="index.html">Artificial Intelligence</a>
+  <span>→</span>
+  Every Degree of Freedom
+</nav>
+
+<header class="hero">
+  <div class="section-tag">AI · Automation &amp; Process</div>
+  <h1>Every Degree of Freedom</h1>
+  <p class="deck">
+    Output quality isn't a model problem. It's a process problem. The people getting reliable output from AI aren't using better models. They built better pipelines.
+  </p>
+  <div class="byline">HR Srinivas &nbsp;·&nbsp; November 2026</div>
+</header>
+
+<article class="article-body">
+
+  <p>
+    <strong>Every degree of freedom you give AI is a source of variance you will eventually blame on the model.</strong>
+  </p>
+
+  <p>
+    When it comes to automation, everyone makes the same mistake. Large document in. Big expectation out. When the output is wrong, inconsistent, or half-baked — the model gets the blame.
+  </p>
+
+  <p>
+    But is the model the problem? Shouldn't we be looking closer home?
+  </p>
+
+  <p>
+    The model is capable. Genuinely capable. But asking it to find the signal in the noise, structure it, reason over it, and hand you output that would make an analyst proud — all in one pass — is asking for too much. When it falls short, we blame the model. Not the thought. Not the process. Not the prompt.
+  </p>
+
+  <hr class="section-break">
+
+  <p>
+    The fix isn't a better prompt. It's a better pipeline. A three-course meal, one course at a time — not a buffet plate piled high.
+  </p>
+
+  <div class="pipeline-compare">
+    <div class="pipeline-col">
+      <div class="pipeline-col-label">One pass</div>
+      <div class="pipeline-steps">
+        <div class="pipeline-step">Document</div>
+        <div class="pipeline-step"><span class="arrow">↓</span> Prompt</div>
+        <div class="pipeline-step"><span class="arrow">↓</span> Output</div>
+      </div>
+    </div>
+    <div class="pipeline-col">
+      <div class="pipeline-col-label">Staged pipeline</div>
+      <div class="pipeline-steps">
+        <div class="pipeline-step">Extract</div>
+        <div class="pipeline-step"><span class="arrow">↓</span> Determine</div>
+        <div class="pipeline-step"><span class="arrow">↓</span> Analyse</div>
+        <div class="pipeline-step"><span class="arrow">↓</span> Output</div>
+      </div>
+    </div>
+  </div>
+
+  <p>
+    What delivers the better result? Has the model changed? Is the prompt suddenly smarter? Or is something else at work?
+  </p>
+
+  <div class="step-list">
+    <div class="step-item">
+      <div class="step-name">Extract</div>
+      <div class="step-desc">Retrieval only. Pull the relevant fields from the raw source. Not reasoning. Not interpretation. Retrieval.</div>
+    </div>
+    <div class="step-item">
+      <div class="step-name">Determine</div>
+      <div class="step-desc">Structure what came out. Resolve it into clean, bounded inputs. This is the step almost everyone skips. It's also where almost all inconsistency originates.</div>
+    </div>
+    <div class="step-item">
+      <div class="step-name">Analyse</div>
+      <div class="step-desc">Clean data. Defined schema. One job. The output quality difference isn't marginal — it's categorical.</div>
+    </div>
+    <div class="step-item">
+      <div class="step-name">Output</div>
+      <div class="step-desc">Neat tables, structured data, formatted exactly as needed.</div>
+    </div>
+  </div>
+
+  <p>
+    Why does the staged approach work? Errors localise. Tokens go to reasoning, not retrieval. Same input, same output — auditable, repeatable, fixable.
+  </p>
+
+  <hr class="section-break">
+
+  <p>
+    Tell people this and you'll hear the same objections every time:
+  </p>
+
+  <div class="objection-list">
+    <div class="objection-item">"You're describing RPA. What happened to generative AI?"</div>
+    <div class="objection-item">"How is this different from UiPath, Power Automate, Selenium scripts?"</div>
+    <div class="objection-item">"You're limiting the model's potential. This is going backwards."</div>
+  </div>
+
+  <p>
+    My answer: if I get better, consistent output at scale — call it RPA for all I care.
+  </p>
+
+  <p>
+    Traditional automation needs perfect inputs. This pipeline is built for imperfect ones — unstructured documents, variable formats, inconsistent data. The steps are deterministic. The inputs don't have to be.
+  </p>
+
+  <blockquote>
+    <p>Asking the model to retrieve, structure, and reason simultaneously degrades its performance. Focus it on one job per step and it executes at its ceiling. That's not constraining the model. That's deploying it at full potential.</p>
+  </blockquote>
+
+  <hr class="section-break">
+
+  <p>
+    I know this because I spent time blaming the model — until the output kept falling apart every time the document structure changed. Blaming the model is the easy thing to do. Looking inward isn't.
+  </p>
+
+  <p>
+    This isn't an AI insight. It's a manufacturing insight applied to AI.
+  </p>
+
+  <p>
+    You wouldn't hand a senior analyst 300 pages of raw data and ask for a conclusion in one pass. AI is no different. We just forget that sometimes.
+  </p>
+
+  <blockquote>
+    <p>The pipeline is the process. The model is incidental.</p>
+  </blockquote>
+
+  <div class="series-nav">
+    <a href="the-pipeline.html">← The Pipeline</a>
+    <div></div>
+  </div>
+
+</article>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">HR Srinivas</div>
+      <div class="footer-tagline">Curious about most things. Certain about very few. Writing it out loud — with AI.</div>
+    </div>
+    <div class="footer-links">
+      <a href="https://x.com/HRSrinivas" class="footer-link" target="_blank" rel="noopener">
+        <span class="footer-link-label">X / Twitter</span>
+        <span class="footer-link-value">@HRSrinivas</span>
+      </a>
+      <a href="https://bit.ly/4xtO6BV" class="footer-link" target="_blank" rel="noopener">
+        <span class="footer-link-label">LinkedIn</span>
+        <span class="footer-link-value">HR Srinivas</span>
+      </a>
+      <a href="https://github.com/hrsrini/srinivas-writes" class="footer-link" target="_blank" rel="noopener">
+        <span class="footer-link-label">GitHub</span>
+        <span class="footer-link-value">hrsrini</span>
+      </a>
+    </div>
+  </div>
+  <div class="footer-copy">© 2026 HR Srinivas. All rights reserved.</div>
+</footer>
+
+</body>
+</html>

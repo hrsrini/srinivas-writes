@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Five Questions — HR Srinivas</title>
+  <meta name="description" content="Every agent you deploy reads data, calls APIs, and takes actions on your behalf without you watching. Here's what practical security looks like without a security team.">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --rule:         #E5E3DF;
+      --accent:       #16A34A;
+      --accent-light: #F0FDF4;
+      --accent-mid:   #DCFCE7;
+    }
+
+    body {
+      font-family: 'IBM Plex Serif', Georgia, serif;
+      font-size: 18px;
+      line-height: 1.75;
+    }
+
+    /* HERO */
+    .hero {
+      border-bottom: 1px solid var(--rule);
+      padding: 64px 24px 56px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .section-tag {
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+    }
+    .hero .deck {
+      font-size: 1.15rem;
+      color: #374151;
+      line-height: 1.6;
+      margin-bottom: 28px;
+      font-style: italic;
+    }
+    .byline {
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 13px;
+      color: var(--ink-light);
+    }
+
+    /* BODY */
+    .article-body {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    p { margin-bottom: 1.4rem; }
+
+    /* PULL QUOTE */
+    blockquote {
+      border-left: 3px solid var(--accent);
+      margin: 2.5rem 0;
+      padding: 4px 0 4px 28px;
+    }
+    blockquote p {
+      font-size: 1.25rem;
+      font-style: italic;
+      line-height: 1.55;
+      color: #1f2937;
+      margin-bottom: 0;
+    }
+
+    /* STEP LIST */
+    .step-list {
+      border: 1px solid var(--accent-mid);
+      margin: 2.5rem 0;
+      overflow: hidden;
+    }
+    .step-item {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      border-bottom: 1px solid var(--accent-mid);
+    }
+    .step-item:last-child { border-bottom: none; }
+    .step-name {
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      background: var(--accent-light);
+      padding: 20px;
+      border-right: 1px solid var(--accent-mid);
+      display: flex;
+      align-items: flex-start;
+      line-height: 1.4;
+    }
+    .step-desc {
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 14px;
+      color: #374151;
+      padding: 20px 24px;
+      line-height: 1.65;
+    }
+
+    /* CALLOUT BOX */
+    .callout {
+      background: var(--accent-light);
+      border: 1px solid var(--accent-mid);
+      padding: 24px 28px;
+      margin: 2.5rem 0;
+    }
+    .callout-label {
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .callout p {
+      font-size: 0.95rem;
+      line-height: 1.65;
+      margin-bottom: 0.6rem;
+      color: #1f2937;
+    }
+    .callout p:last-child { margin-bottom: 0; }
+
+    /* SECTION BREAK */
+    .section-break {
+      border: none;
+      border-top: 1px solid var(--rule);
+      margin: 3rem 0;
+    }
+
+    /* SERIES NAV */
+    .series-nav {
+      border-top: 1px solid var(--rule);
+      margin-top: 60px;
+      padding-top: 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+    .series-nav a {
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 14px;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .series-nav a:hover { text-decoration: underline; }
+
+    @media (max-width: 600px) {
+      .step-item { grid-template-columns: 1fr; }
+      .step-name { border-right: none; border-bottom: 1px solid var(--accent-mid); }
+    }
+  </style>
+</head>
+<body>
+<script src="../assets/nav.js"></script>
+
+<nav class="article-breadcrumb">
+  <a href="../index.html">Home</a>
+  <span>→</span>
+  <a href="index.html">Artificial Intelligence</a>
+  <span>→</span>
+  The Five Questions
+</nav>
+
+<header class="hero">
+  <div class="section-tag">AI · Security &amp; Agents</div>
+  <h1>The Five Questions</h1>
+  <p class="deck">
+    Every agent you deploy reads data, calls APIs, and takes actions on your behalf without you watching. Here's what practical security looks like without a security team.
+  </p>
+  <div class="byline">HR Srinivas &nbsp;·&nbsp; November 2026</div>
+</header>
+
+<article class="article-body">
+
+  <p>
+    Mark Ajzenstadt <a href="https://x.com/mardehaym/status/2124812705303540187" target="_blank" rel="noopener" style="color: var(--accent);">posted something this week</a> that stopped me mid-scroll.
+  </p>
+
+  <p>
+    Five questions every CIO should be able to answer about any agent in their company within a minute: who owns it, what can it touch, what did it do yesterday, what does it cost, how do you turn it off. His point: most enterprises can answer the first one and maybe the second.
+  </p>
+
+  <p>
+    This isn't an enterprise-only problem anymore. Enterprises have CIOs thinking about it. The question is — what are the rest of us doing about it?
+  </p>
+
+  <p>
+    Security used to feel like something you'd sort out when you got big enough. Agents changed that. When you deploy even one, you've put something into production that reads data, calls APIs, takes actions — on your behalf, without you watching.
+  </p>
+
+  <blockquote>
+    <p>You can't explain what you can't see.</p>
+  </blockquote>
+
+  <p>
+    Enterprises have budgets, teams, and vendors to figure this out. SMBs don't. So here's what practical looks like without the big bucks.
+  </p>
+
+  <div class="step-list">
+    <div class="step-item">
+      <div class="step-name">Who owns it?</div>
+      <div class="step-desc">Put a name next to every agent in a simple doc. One line per agent — name, what it does, who's responsible. A Google Sheet works.</div>
+    </div>
+    <div class="step-item">
+      <div class="step-name">What can it touch?</div>
+      <div class="step-desc">Create a dedicated API key or service account for each agent. Scope it to only what that agent needs. Read-only access unless write is essential. Rotate the key once a month. Takes ten minutes per agent.</div>
+    </div>
+    <div class="step-item">
+      <div class="step-name">What did it do yesterday?</div>
+      <div class="step-desc">Most AI platforms — OpenAI, Anthropic, others — have usage dashboards and logs. Turn them on. Check them weekly. LangSmith, Helicone, or even a simple webhook to a spreadsheet gives you an audit trail without a security team.</div>
+    </div>
+    <div class="step-item">
+      <div class="step-name">What does it cost?</div>
+      <div class="step-desc">Set a spend limit on every API key. Every major provider lets you do this. A monthly cap per agent means no surprise bills and an early warning if something runs out of control.</div>
+    </div>
+    <div class="step-item">
+      <div class="step-name">How do you turn it off?</div>
+      <div class="step-desc">Know exactly where the off switch is before you need it. Revoke the API key. Test it once. That's it.</div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <div class="callout-label">One more thing</div>
+    <p>Document the process of managing your agents. Write down what each agent does, what it touches, who reviews it, and when. Refresh it as things change — and they will change faster than you expect.</p>
+    <p>Anyone running AI in any process flow without basic documentation is asking for trouble. You don't need a bureaucracy to protect you. A living document with clear ownership will do just fine.</p>
+  </div>
+
+  <p>
+    None of this requires a security team. It requires thirty minutes now and a habit of treating agents like employees — not magic.
+  </p>
+
+  <blockquote>
+    <p>The number of agents only goes up. Each one you add without these answers is one more thing you can't explain when something goes wrong.</p>
+  </blockquote>
+
+  <p>
+    Don't wait for something to break before you start.
+  </p>
+
+  <div class="series-nav">
+    <a href="every-degree-of-freedom.html">← Every Degree of Freedom</a>
+    <div></div>
+  </div>
+
+</article>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">HR Srinivas</div>
+      <div class="footer-tagline">Curious about most things. Certain about very few. Writing it out loud — with AI.</div>
+    </div>
+    <div class="footer-links">
+      <a href="https://x.com/HRSrinivas" class="footer-link" target="_blank" rel="noopener">
+        <span class="footer-link-label">X / Twitter</span>
+        <span class="footer-link-value">@HRSrinivas</span>
+      </a>
+      <a href="https://bit.ly/4xtO6BV" class="footer-link" target="_blank" rel="noopener">
+        <span class="footer-link-label">LinkedIn</span>
+        <span class="footer-link-value">HR Srinivas</span>
+      </a>
+      <a href="https://github.com/hrsrini/srinivas-writes" class="footer-link" target="_blank" rel="noopener">
+        <span class="footer-link-label">GitHub</span>
+        <span class="footer-link-value">hrsrini</span>
+      </a>
+    </div>
+  </div>
+  <div class="footer-copy">© 2026 HR Srinivas. All rights reserved.</div>
+</footer>
+
+</body>
+</html>
